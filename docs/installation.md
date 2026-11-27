@@ -1,0 +1,174 @@
+# Installation & Maintenance Guide
+
+This guide covers prerequisites, automatic and manual installation, symlink workflows, backups, rollback, and platform-specific troubleshooting for **mympv**.
+
+---
+
+## Prerequisites
+
+| Requirement | Linux | Windows | Notes |
+| :--- | :--- | :--- | :--- |
+| **[mpv](https://mpv.io/installation/)** | Required | Required | Must be installed and available in `PATH` |
+| **Git** | Required | Required | Used to clone and update this repository |
+| **`xclip`** | Recommended | Not needed | Required by `SmartCopyPaste_II` on X11 (see [Wayland note](#linux-clipboard-x11-vs-wayland)) |
+| **PowerShell** | Not needed | Included | Used by `install.ps1` and `SmartCopyPaste_II` |
+
+---
+
+## Quick Install
+
+Clone the repository first:
+
+```sh
+git clone https://github.com/HattaPauzi/mympv.git
+cd mympv
+```
+
+### Linux
+
+```sh
+./install.sh
+```
+
+By default, `install.sh` installs `mpv.conf`, `scripts/`, and `script-opts/` into `${XDG_CONFIG_HOME:-$HOME/.config}/mpv`.
+
+#### Options (`install.sh`)
+
+| Flag | Description |
+| :--- | :--- |
+| `-t, --target DIR` | Install to a custom mpv config directory instead of the default |
+| `-s, --symlink` | Symlink files from this repository instead of copying them |
+| `--no-backup` | Skip backing up existing files before overwriting |
+| `-h, --help` | Display usage help |
+
+**Examples:**
+
+```sh
+# Install using symlinks so `git pull` updates your config automatically
+./install.sh --symlink
+
+# Install to a custom directory without creating backups
+./install.sh --target /path/to/mpv-config --no-backup
+```
+
+### Windows (PowerShell)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+By default, `install.ps1` installs `mpv.conf`, `scripts/`, and `script-opts/` into `%APPDATA%\mpv`.
+
+#### Options (`install.ps1`)
+
+| Flag | Description |
+| :--- | :--- |
+| `-Target <dir>` | Install to a custom mpv config directory (e.g., `C:\mpv\portable_config`) |
+| `-Symlink` | Create symbolic links to this repository instead of copying (requires Administrator privileges or Windows Developer Mode) |
+| `-NoBackup` | Skip backing up existing files before overwriting |
+
+**Examples:**
+
+```powershell
+# Install to a portable mpv configuration folder
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target "C:\mpv\portable_config"
+
+# Install using symlinks (requires Developer Mode or elevated PowerShell)
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Symlink
+```
+
+---
+
+## Manual Installation
+
+If you prefer not to run the installer scripts, copy `mpv.conf`, `scripts/`, and `script-opts/` into your mpv configuration directory (create it if it does not exist):
+
+- **Linux:** `~/.config/mpv/` (or `$XDG_CONFIG_HOME/mpv/`)
+- **Windows:** `%APPDATA%\mpv\` (or `<mpv-folder>\portable_config\` for portable builds)
+
+---
+
+## Updating
+
+- **If installed with `--symlink` / `-Symlink`:**
+  Run `git pull` inside your cloned `mympv` directory. Existing linked files update immediately. Re-run the installer if new scripts or config files were added to the repository.
+- **If installed by copying:**
+  Run `git pull` and re-run `./install.sh` or `install.ps1`. Existing files will be backed up automatically before being replaced.
+
+---
+
+## Backups, Rollback & Uninstalling
+
+### Automatic Backups
+
+Unless `--no-backup` / `-NoBackup` is passed, both installers back up any existing conflicting files before overwriting them into a timestamped folder inside your mpv config directory:
+
+- **Linux:** `~/.config/mpv/backup-YYYYMMDD-HHMMSS/`
+- **Windows:** `%APPDATA%\mpv\backup-YYYYMMDD-HHMMSS\`
+
+### Rolling Back
+
+To restore your previous configuration:
+
+**Linux:**
+```sh
+# Replace the timestamp with your actual backup folder name
+cp -a ~/.config/mpv/backup-YYYYMMDD-HHMMSS/. ~/.config/mpv/
+```
+
+**Windows (PowerShell):**
+```powershell
+# Replace the timestamp with your actual backup folder name
+Copy-Item -Path "$env:APPDATA\mpv\backup-YYYYMMDD-HHMMSS\*" -Destination "$env:APPDATA\mpv\" -Recurse -Force
+```
+
+### Uninstalling
+
+Remove the installed files from your mpv config directory:
+- `mpv.conf`
+- `scripts/`: `SimpleHistory.lua`, `SmartCopyPaste_II.lua`, `SmartSkip.lua`, `UndoRedo.lua`, `osc.lua`, `thumbfast.lua`
+- `script-opts/`: `SimpleHistory.conf`, `SmartCopyPaste_II.conf`, `SmartSkip.conf`, `thumbfast.conf`
+
+*(Optional)* Also remove generated log/chapter files if you no longer need them: `mpvHistory.log`, `mpvClipboard.log`, and the `chapters/` directory.
+
+---
+
+## Platform-Specific Notes & Troubleshooting
+
+### Windows: Recommended mpv Build & `PATH`
+
+On Windows, use a recent mpv build for best compatibility with all bundled scripts:
+
+1. Download [mpv-x86_64-windows-msvc](https://nightly.link/mpv-player/mpv/workflows/build/master/mpv-x86_64-windows-msvc.zip) from the [official GitHub CI builds](https://nightly.link/mpv-player/mpv/workflows/build/master).
+2. Extract it to a permanent location (e.g., `C:\mpv`).
+3. Add that directory to your Windows **Environment Variables → `Path`** so `mpv` works from PowerShell and scripts like `thumbfast` can locate the `mpv` executable.
+
+### Windows: `-Symlink` Permission Error
+
+Creating symbolic links on Windows requires either:
+- Enabling **Windows Developer Mode** (*Settings → Privacy & security → For developers → Developer Mode*), or
+- Running PowerShell **as Administrator**.
+
+If neither is available, run `install.ps1` without `-Symlink` to copy files instead.
+
+### Linux: Clipboard (`X11` vs `Wayland`)
+
+`SmartCopyPaste_II` defaults to `xclip` on Linux:
+
+```ini
+linux_copy=xclip -silent -selection clipboard -in
+linux_paste=xclip -selection clipboard -o
+```
+
+- **X11 users:** Ensure `xclip` is installed via your package manager (e.g., `sudo apt install xclip`, `sudo pacman -S xclip`).
+- **Wayland users:** Install `wl-clipboard` and update `script-opts/SmartCopyPaste_II.conf`:
+  ```ini
+  linux_copy=wl-copy
+  linux_paste=wl-paste
+  ```
+
+### Thumbnails Not Appearing (`thumbfast`)
+
+- Ensure `scripts/osc.lua` is installed alongside `scripts/thumbfast.lua` (both are installed automatically by `install.sh` / `install.ps1`).
+- Ensure `mpv` is in your system `PATH`, or set `mpv_path` in `script-opts/thumbfast.conf`.
+- Network stream thumbnails (e.g., YouTube) are disabled by default; set `network=yes` in `script-opts/thumbfast.conf` to enable them.
