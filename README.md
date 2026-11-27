@@ -13,7 +13,7 @@ A curated, cross-platform **mpv** configuration bundle for **Linux** and **Windo
 | **[SimpleHistory](docs/scripts.md#simplehistory)** | Playback history, auto-resume on launch, incognito mode, and in-player history browser | [`SimpleHistory.conf`](script-opts/SimpleHistory.conf) |
 | **[UndoRedo](docs/scripts.md#undoredo)** | Undo and redo accidental timeline seeks | *(in-script)* |
 | **[thumbfast](docs/scripts.md#thumbfast)** + **[osc.lua](docs/scripts.md#osclua-vanilla-osc-for-thumbfast)** | On-the-fly timeline hover thumbnails with a drop-in patched vanilla OSC | [`thumbfast.conf`](script-opts/thumbfast.conf) |
-| **[`mpv.conf`](mpv.conf)** | Baseline player settings (`fs=yes`, `hwdec=auto`, `input-default-binding=yes`) | [`mpv.conf`](mpv.conf) |
+| **[`mpv.conf`](mpv.conf)** | Baseline player settings (`fs=yes`, `hwdec=auto`, `input-default-bindings=yes`) | [`mpv.conf`](mpv.conf) |
 
 ---
 
@@ -98,7 +98,7 @@ Contributions, bug fixes, and script updates are welcome:
 1. Fork the repository and create a feature branch.
 2. Keep script changes and matching `script-opts/*.conf` updates in sync.
 3. Update the relevant guide in `docs/` (and `README.md` if adding/removing scripts or changing top-level usage).
-4. Test installation on your target platform (`./install.sh --target /tmp/mpv-test` on Linux or `.\install.ps1 -Target "$env:TEMP\mpv-test"` on Windows).
+4. Test installation on your target platform (`./install.sh --target /tmp/mpv-test` on Linux or `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target "$env:TEMP\mpv-test"` on Windows).
 5. Open a Pull Request describing the change and why it helps.
 
 ---

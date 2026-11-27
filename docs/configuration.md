@@ -9,14 +9,14 @@ This guide explains the core mpv settings and script options pre-configured in *
 [mpv.conf](../mpv.conf) contains three baseline player settings:
 
 ```ini
-input-default-binding = yes
+input-default-bindings=yes
 fs=yes
 hwdec=auto
 ```
 
 | Option | Value | Effect |
 | :--- | :--- | :--- |
-| `input-default-binding` | `yes` | Keeps mpv's default keyboard bindings enabled alongside script keybinds |
+| `input-default-bindings` | `yes` | Keeps mpv's default keyboard bindings enabled alongside script keybinds |
 | `fs` | `yes` | Launches mpv in fullscreen mode by default |
 | `hwdec` | `auto` | Enables automatic hardware video decoding when supported |
 
@@ -58,7 +58,7 @@ Notable settings enabled in **mympv**:
 | `resume_option_threshold` | `2` | Triggers resume only between 2% and 98% of video duration |
 | `log_path` / `log_file` | `/:dir%mpvconf%` / `mpvHistory.log` | Stores history in your mpv config directory |
 | `open_list_keybind` | `[ ["shift+H", "all"] ]` | Opens history overlay with `Shift+H` |
-| `history_incognito_mode_keybind` | `["ctrl+shift+n"]` | Toggles incognito mode with `Ctrl+Shift+N` |
+| `history_incognito_mode_keybind` | `["ctrl+shift+n"]` | Toggles incognito mode with `Ctrl+Shift+n` |
 
 > [!TIP]
 > If you prefer mpv to stay on the blank idle screen when launched without a file, set `startup_idle_behavior=none` and `auto_run_list_idle=none` in `script-opts/SimpleHistory.conf`.

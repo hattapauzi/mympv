@@ -16,7 +16,7 @@ Configured in [`script-opts/SmartSkip.conf`](../script-opts/SmartSkip.conf).
 | `Ctrl+Right` | `chapter-next` | Jump to next chapter, or next playlist item if none |
 | `Ctrl+Left` | `chapter-prev` | Jump to previous chapter, beginning of file, or previous playlist item |
 | `Enter` / `y` / `>` | Proceed Auto-Skip | Immediately skip during an active auto-skip countdown |
-| `Esc` / `n` / `<` | Cancel Auto-Skip | Cancel an active auto-skip countdown |
+| `Esc` / `n` / `<` / Pause | Cancel Auto-Skip | Cancel an active auto-skip countdown |
 | `Ctrl+.` | `toggle-autoskip` | Toggle Auto-Skip on/off for the current session |
 | `Alt+.` | `toggle-category-autoskip` | Toggle Auto-Skip for the current chapter/category in this session |
 | `n` | `add-chapter` | Add a chapter at the current playback position |
@@ -64,6 +64,8 @@ Active whenever the History (`Shift+H`) or Clipboard (`c`) overlay is open.
 | `Up` / `Down` / Mouse Wheel | Move cursor up or down |
 | `PgUp` / `PgDn` / `Home` / `End` | Page up/down or jump to first/last item |
 | `Left` / `Right` / Mouse Back & Forward | Switch between filters |
+| `h` (History) / `c` (Clipboard) | Jump to `all` filter (press again to close list) |
+| `r` / `d` / `f` | Jump to `recents` / `distinct` / `fileonly` filter (case-insensitive; press active filter key again to close) |
 | `0`–`9` | Quick-select visible list item |
 | `Enter` / Middle Click | Load selected item |
 | `Ctrl+Enter` | Append selected item to playlist |
@@ -98,4 +100,4 @@ Configured directly in [`scripts/UndoRedo.lua`](../scripts/UndoRedo.lua).
 
 - For `SmartSkip`, `SmartCopyPaste_II`, and `SimpleHistory`, edit the `*_keybind` entries in their matching [`script-opts/`](../script-opts/) `.conf` file.
 - For `UndoRedo`, edit the `mp.add_key_binding(...)` lines at the bottom of [`scripts/UndoRedo.lua`](../scripts/UndoRedo.lua).
-- Default mpv keybinds remain active via `input-default-binding = yes` in [`mpv.conf`](../mpv.conf).
+- Default mpv keybinds remain active via `input-default-bindings=yes` in [`mpv.conf`](../mpv.conf).
