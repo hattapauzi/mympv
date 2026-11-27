@@ -12,11 +12,28 @@ To download the configuration files, execute the following commands in your term
 
 ```sh
 git clone https://github.com/HattaPauzi/mympv.git
+cd mympv
 ```
 
-**Windows:** copy both [`scripts-opts`](https://github.com/HattaPauzi/mympv/tree/main/script-opts) and [`scripts`](https://github.com/HattaPauzi/mympv/tree/main/scripts), paste it on %APPDATA%/mpv/\
-**Linux:** copy both [`scripts-opts`](https://github.com/HattaPauzi/mympv/tree/main/script-opts) and [`scripts`](https://github.com/HattaPauzi/mympv/tree/main/scripts), paste it on ~/.config/mpv/\
-If there is none, create one.
+### Automatic Installation
+Run the installer script for your platform (existing conflicting files are backed up automatically):
+
+**Linux:**
+```sh
+./install.sh
+```
+*(Optional flags: `--target <dir>`, `--symlink`, `--no-backup`)*
+
+**Windows (PowerShell):**
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+*(Optional flags: `-Target <dir>`, `-Symlink`, `-NoBackup`)*
+
+### Manual Installation
+**Windows:** copy `mpv.conf`, [`script-opts`](https://github.com/HattaPauzi/mympv/tree/main/script-opts), and [`scripts`](https://github.com/HattaPauzi/mympv/tree/main/scripts) into `%APPDATA%\mpv\`\
+**Linux:** copy `mpv.conf`, [`script-opts`](https://github.com/HattaPauzi/mympv/tree/main/script-opts), and [`scripts`](https://github.com/HattaPauzi/mympv/tree/main/scripts) into `~/.config/mpv/`\
+If the folder does not exist, create it.
 
 **IMPORTANT NOTE**\
 On Windows, make sure to install the latest mpv version. On my system, using [mpv-x86_64-windows-msvc](https://nightly.link/mpv-player/mpv/workflows/build/master/mpv-x86_64-windows-msvc.zip) from [First-party builds by GitHub CI (latest commit)](https://nightly.link/mpv-player/mpv/workflows/build/master) works flawlessly.
