@@ -320,7 +320,7 @@ local function extract_url_host(path)
 end
 
 local function resolve_activity_type(is_audio_only)
-    local setting = (opts.activity_type or "auto"):lower()
+    local setting = trim(opts.activity_type or "auto"):lower()
     if setting == "playing" then
         return 0
     elseif setting == "listening" then
@@ -333,7 +333,7 @@ local function resolve_activity_type(is_audio_only)
 end
 
 local function resolve_status_display_type()
-    local setting = (opts.status_display_type or "name"):lower()
+    local setting = trim(opts.status_display_type or "name"):lower()
     if setting == "state" then
         return 1
     elseif setting == "details" then
@@ -343,7 +343,7 @@ local function resolve_status_display_type()
 end
 
 local function resolve_incognito_behavior()
-    local setting = (opts.incognito_mode_behavior or "hide"):lower()
+    local setting = trim(opts.incognito_mode_behavior or "hide"):lower()
     if setting == "mask" or setting == "ignore" then
         return setting
     end
@@ -519,7 +519,11 @@ local function create_ffi_windows_backend(ffi)
         if self.connected or self.handshaking then
             return true
         end
-        local handshake = utils.format_json({ v = 1, client_id = tostring(client_id) })
+        local clean_id = trim(tostring(client_id or ""))
+        if #clean_id == 0 then
+            return false
+        end
+        local handshake = utils.format_json({ v = 1, client_id = clean_id })
         if not handshake then
             return false
         end
@@ -709,8 +713,9 @@ local function create_ffi_posix_backend(ffi)
         local len = #data
         local offset = 0
         local ptr = ffi.cast("const uint8_t*", data)
+        local send_flags = MSG_NOSIGNAL + MSG_DONTWAIT
         while offset < len do
-            local n = tonumber(C.send(fd, ptr + offset, len - offset, MSG_NOSIGNAL))
+            local n = tonumber(C.send(fd, ptr + offset, len - offset, send_flags))
             if n < 0 then
                 local err = ffi.errno()
                 if err == EINTR then
@@ -818,7 +823,11 @@ local function create_ffi_posix_backend(ffi)
         if self.connected or self.handshaking then
             return true
         end
-        local handshake = utils.format_json({ v = 1, client_id = tostring(client_id) })
+        local clean_id = trim(tostring(client_id or ""))
+        if #clean_id == 0 then
+            return false
+        end
+        local handshake = utils.format_json({ v = 1, client_id = clean_id })
         if not handshake then
             return false
         end
@@ -1230,12 +1239,15 @@ if sock is not None:
 
     function backend:disconnect()
         if self.proc then
-            pcall(function()
-                self.proc:write("QUIT\n")
-                self.proc:flush()
-                self.proc:close()
-            end)
+            local proc = self.proc
             self.proc = nil
+            pcall(function()
+                proc:write("QUIT\n")
+                proc:flush()
+            end)
+            pcall(function()
+                proc:close()
+            end)
         end
         self.connected = false
     end
@@ -1443,7 +1455,7 @@ local function build_activity()
     elseif paused then
         small_image = opts.small_image_paused
         small_text = "Paused"
-    elseif is_looping and opts.small_image_loop and #opts.small_image_loop > 0 then
+    elseif is_looping and #trim(opts.small_image_loop) > 0 then
         small_image = opts.small_image_loop
         small_text = "Looping"
     else
@@ -1532,13 +1544,17 @@ sync_presence = function(force)
     local suppress_for_incognito = incognito_active and (resolve_incognito_behavior() == "hide")
     if not rpc_enabled or suppress_for_incognito then
         stop_handshake_timer()
-        if backend.handshaking then
-            backend:disconnect()
-        elseif backend.connected and not last_was_cleared then
-            if backend:send_activity(nil) then
-                reset_sent_cache()
-                last_was_cleared = true
+        if backend.connected then
+            if not last_was_cleared then
+                pcall(function()
+                    backend:send_activity(nil)
+                end)
             end
+            backend:disconnect()
+            reset_sent_cache()
+        elseif backend.handshaking then
+            backend:disconnect()
+            reset_sent_cache()
         end
         return
     end
@@ -1556,6 +1572,13 @@ sync_presence = function(force)
         end
     end
 
+    if backend.connected then
+        backend:drain()
+        if not backend.connected then
+            reset_sent_cache()
+        end
+    end
+
     if not backend.connected then
         local now = mp.get_time()
         if not force and (now - last_reconnect_attempt) < opts.reconnect_interval then
@@ -1570,12 +1593,6 @@ sync_presence = function(force)
             return
         end
         reset_sent_cache()
-    else
-        backend:drain()
-        if not backend.connected then
-            reset_sent_cache()
-            return
-        end
     end
 
     local activity = build_activity()
