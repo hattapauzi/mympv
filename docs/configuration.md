@@ -109,6 +109,7 @@ Notable settings enabled in **mympv**:
 | `show_chapter` / `show_playlist` | `yes` / `yes` | Shows current chapter title and playlist index (`[pos/total]`) in the state line |
 | `hide_when_idle` / `hide_when_paused` | `no` / `no` | Set to `yes` to clear Discord status while idle or paused |
 | `hide_title` | `no` | Privacy mode: shows generic `"Watching a video"` / `"Listening to audio"` |
+| `incognito_mode_behavior` | `hide` | Reaction to `SimpleHistory` incognito mode (`Ctrl+Shift+n`): `hide` (clear presence), `mask` (hide title), or `ignore` |
 | `exclude_paths` | *(empty)* | Semicolon-separated path substrings to exclude from Discord Rich Presence |
 
 ---

@@ -27,6 +27,7 @@ local opts = {
     hide_when_idle = false,
     hide_when_paused = false,
     hide_title = false,
+    incognito_mode_behavior = "hide", -- hide | mask | ignore
     clean_filename = true,
     show_time = true,
     show_chapter = true,
@@ -339,6 +340,14 @@ local function resolve_status_display_type()
         return 2
     end
     return 0
+end
+
+local function resolve_incognito_behavior()
+    local setting = (opts.incognito_mode_behavior or "hide"):lower()
+    if setting == "mask" or setting == "ignore" then
+        return setting
+    end
+    return "hide"
 end
 
 -- ============================================================================
@@ -1260,6 +1269,7 @@ if not backend then
 end
 
 local rpc_enabled = opts.enabled
+local incognito_active = mp.get_property_bool("user-data/simplehistory/incognito", false)
 local last_reconnect_attempt = -math.huge
 local last_sent_signature = nil
 local last_sent_start = nil
@@ -1310,6 +1320,11 @@ local function build_assets(small_image, small_text)
 end
 
 local function build_activity()
+    local incognito_behavior = resolve_incognito_behavior()
+    if incognito_active and incognito_behavior == "hide" then
+        return nil
+    end
+
     local idle = mp.get_property_bool("idle-active", true)
     local path = mp.get_property("path")
 
@@ -1347,8 +1362,9 @@ local function build_activity()
     local meta_album = mp.get_property("metadata/by-key/album") or mp.get_property("metadata/by-key/ALBUM")
 
     -- Build details (main line)
+    local effective_hide_title = opts.hide_title or (incognito_active and incognito_behavior == "mask")
     local details
-    if opts.hide_title then
+    if effective_hide_title then
         details = is_audio and "Listening to audio" or "Watching a video"
     elseif is_audio and meta_title and #trim(meta_title) > 0 then
         details = trim(meta_title)
@@ -1379,7 +1395,7 @@ local function build_activity()
         else
             state_parts[#state_parts + 1] = "Paused"
         end
-    elseif not opts.hide_title then
+    elseif not effective_hide_title then
         if is_audio and meta_artist and #trim(meta_artist) > 0 then
             local artist_str = "by " .. trim(meta_artist)
             if meta_album and #trim(meta_album) > 0 then
@@ -1513,7 +1529,8 @@ local function start_handshake_timer()
 end
 
 sync_presence = function(force)
-    if not rpc_enabled then
+    local suppress_for_incognito = incognito_active and (resolve_incognito_behavior() == "hide")
+    if not rpc_enabled or suppress_for_incognito then
         stop_handshake_timer()
         if backend.handshaking then
             backend:disconnect()
@@ -1610,10 +1627,29 @@ end
 local function toggle_rpc()
     rpc_enabled = not rpc_enabled
     if rpc_enabled then
-        mp.osd_message("Discord RPC: Enabled")
+        if incognito_active and resolve_incognito_behavior() == "hide" then
+            mp.osd_message("Discord RPC: Enabled (paused while Incognito Mode is active)")
+        else
+            mp.osd_message("Discord RPC: Enabled")
+        end
         sync_presence(true)
     else
         mp.osd_message("Discord RPC: Disabled")
+        sync_presence(true)
+    end
+end
+
+local function set_incognito_state(active)
+    local next_state = (active == true)
+    if next_state == incognito_active then
+        return
+    end
+    incognito_active = next_state
+    if resolve_incognito_behavior() ~= "ignore" then
+        if debounce_timer then
+            debounce_timer:kill()
+            debounce_timer = nil
+        end
         sync_presence(true)
     end
 end
@@ -1675,6 +1711,20 @@ end)
 local interval = math.max(1, tonumber(opts.update_interval) or 2)
 mp.add_periodic_timer(interval, function()
     sync_presence(false)
+end)
+
+mp.observe_property("user-data/simplehistory/incognito", "bool", function(_, value)
+    if value ~= nil then
+        set_incognito_state(value)
+    end
+end)
+
+mp.register_script_message("simplehistory-incognito", function(state)
+    if state == "on" or state == "true" or state == "yes" or state == "1" then
+        set_incognito_state(true)
+    elseif state == "off" or state == "false" or state == "no" or state == "0" then
+        set_incognito_state(false)
+    end
 end)
 
 mp.register_script_message("discord-rpc-toggle", toggle_rpc)

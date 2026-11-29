@@ -63,7 +63,7 @@ Logs playback history and timestamps so you can resume where you left off, brows
 
 - **Auto-Resume on Launch:** Configured in `mympv` with `startup_idle_behavior=resume` and `auto_run_list_idle=recents`.
 - **Position Resume:** Saves playback positions to `<mpv-config>/mpvHistory.log` and prompts to resume when reopening a file (`resume_offset=-0.65`s).
-- **Incognito Mode:** Temporarily pauses history logging and removes the current entry when toggled on.
+- **Incognito Mode:** Temporarily pauses history logging, removes the current entry when toggled on, and notifies `discord_rpc` to hide Discord Rich Presence automatically.
 - **Blacklist / Whitelist:** Exclude (or exclusively include) specific paths, extensions, domains, or protocols.
 - **History LogManager:** Search, filter (`all`, `recents`, `distinct`, `protocols`, `playing`, `fileonly`, `titleonly`, `keywords`), sort, and queue items directly inside mpv.
 
@@ -108,6 +108,6 @@ Cross-platform Discord Rich Presence script that connects directly to the local 
 - **Smart Activity Types:** Automatically displays **Watching** for video files and **Listening** for audio-only tracks (configurable to `watching`, `listening`, or `playing`).
 - **Live Progress Bar & Playback State:** Shows live elapsed/remaining timestamps while playing, pauses the timer with a `Paused (MM:SS / MM:SS)` indicator when paused, and reflects buffering, looping, chapters, playlist position, and playback speed.
 - **Filename Cleanup:** Automatically strips extensions, `[ReleaseGroup]` tags, resolution/codec tags, and dot separators from raw filenames while preserving embedded titles and stream titles.
-- **Privacy Controls:** Toggle live with `Ctrl+Shift+d`, hide titles (`hide_title=yes`), hide when idle/paused, or exclude specific folders with `exclude_paths`.
+- **Privacy Controls:** Toggle live with `Ctrl+Shift+d`, automatically hides when `SimpleHistory` incognito mode (`Ctrl+Shift+n`) is active (`incognito_mode_behavior=hide|mask|ignore`), hide titles (`hide_title=yes`), hide when idle/paused, or exclude specific folders with `exclude_paths`.
 
 See **[discord_rpc Keybinds](keybinds.md#discord_rpc)** and **[discord_rpc Configuration](configuration.md#discord_rpc-script-optsdiscord_rpcconf)** for details.

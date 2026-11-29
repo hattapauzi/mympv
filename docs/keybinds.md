@@ -50,7 +50,7 @@ Configured in [`script-opts/SimpleHistory.conf`](../script-opts/SimpleHistory.co
 | :--- | :--- | :--- |
 | `Ctrl+r` / `Ctrl+R` | `history-resume` | **Playing:** Resume last saved position for current file. **Idle:** Load and resume last played item. |
 | `Alt+r` / `Alt+R` | `history-load-last` | **Playing:** Append last closed video to playlist. **Idle:** Load last closed video from the beginning. |
-| `Ctrl+Shift+n` | `history-incognito-mode` | Toggle incognito mode *(customized in `mympv`; upstream default is `Ctrl+H`)* |
+| `Ctrl+Shift+n` | `history-incognito-mode` | Toggle incognito mode — pauses history logging and hides Discord Rich Presence *(customized in `mympv`; upstream default is `Ctrl+H`)* |
 | `Shift+H` | `open-list` | Open the History LogManager overlay *(customized in `mympv`; upstream defaults are `h` and `r`)* |
 
 ---

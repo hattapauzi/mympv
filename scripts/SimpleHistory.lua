@@ -2106,6 +2106,9 @@ function history_incognito_mode()
 			end
 		end
 	end
+	-- mympv: broadcast incognito state to sibling scripts (e.g. discord_rpc)
+	pcall(mp.set_property_bool, 'user-data/simplehistory/incognito', incognito_mode)
+	mp.commandv('script-message', 'simplehistory-incognito', incognito_mode and 'on' or 'off')
 end
 
 function history_resume_option()
