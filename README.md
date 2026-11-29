@@ -13,6 +13,7 @@ A curated, cross-platform **mpv** configuration bundle for **Linux** and **Windo
 | **[SimpleHistory](docs/scripts.md#simplehistory)** | Playback history, auto-resume on launch, incognito mode, and in-player history browser | [`SimpleHistory.conf`](script-opts/SimpleHistory.conf) |
 | **[UndoRedo](docs/scripts.md#undoredo)** | Undo and redo accidental timeline seeks | *(in-script)* |
 | **[thumbfast](docs/scripts.md#thumbfast)** + **[osc.lua](docs/scripts.md#osclua-vanilla-osc-for-thumbfast)** | On-the-fly timeline hover thumbnails with a drop-in patched vanilla OSC | [`thumbfast.conf`](script-opts/thumbfast.conf) |
+| **[discord_rpc](docs/scripts.md#discord_rpc)** | Cross-platform Discord Rich Presence (title, progress bar, play/pause, auto Watching/Listening) | [`discord_rpc.conf`](script-opts/discord_rpc.conf) |
 | **[`mpv.conf`](mpv.conf)** | Baseline player settings (`fs=yes`, `hwdec=auto`, `input-default-bindings=yes`) | [`mpv.conf`](mpv.conf) |
 
 ---
@@ -75,12 +76,14 @@ mympv/
 │   ├── SmartCopyPaste_II.lua
 │   ├── SmartSkip.lua
 │   ├── UndoRedo.lua
+│   ├── discord_rpc.lua         # Cross-platform Discord Rich Presence
 │   ├── osc.lua                 # Vanilla OSC with thumbfast integration
 │   └── thumbfast.lua
 ├── script-opts/                # Pre-configured options for each script
 │   ├── SimpleHistory.conf
 │   ├── SmartCopyPaste_II.conf
 │   ├── SmartSkip.conf
+│   ├── discord_rpc.conf
 │   └── thumbfast.conf
 └── docs/                       # Detailed documentation
     ├── installation.md         # Install options, updates, rollback & troubleshooting

@@ -93,6 +93,24 @@ Notable settings enabled in **mympv**:
 
 `UndoRedo` does not use a `script-opts` file. To disable OSD messages or change keybinds, edit `local osd_messages = true` (line 25) or the `mp.add_key_binding` calls at the bottom of `scripts/UndoRedo.lua`.
 
+### discord_rpc ([`script-opts/discord_rpc.conf`](../script-opts/discord_rpc.conf))
+
+Notable settings enabled in **mympv**:
+
+| Option | Value | Behavior |
+| :--- | :--- | :--- |
+| `enabled` | `yes` | Enables Discord Rich Presence on startup |
+| `toggle_keybind` | `Ctrl+Shift+d` | Toggles Discord Rich Presence on/off during playback |
+| `client_id` | `737663962677510245` | Discord Application ID (`mpv` with `mpv`/`play`/`pause`/`loop`/`stop`/`buffer` assets) |
+| `activity_type` | `auto` | Uses `Watching` for video/idle and `Listening` for audio-only files (`auto`, `watching`, `listening`, `playing`) |
+| `status_display_type` | `name` | Controls member-list header text: `name` (`Watching mpv`), `details` (`Watching <Title>`), or `state` |
+| `clean_filename` | `yes` | Strips extensions, `[Group]` tags, and scene/resolution tags from filenames |
+| `show_time` | `yes` | Displays a live progress bar / elapsed timer during playback |
+| `show_chapter` / `show_playlist` | `yes` / `yes` | Shows current chapter title and playlist index (`[pos/total]`) in the state line |
+| `hide_when_idle` / `hide_when_paused` | `no` / `no` | Set to `yes` to clear Discord status while idle or paused |
+| `hide_title` | `no` | Privacy mode: shows generic `"Watching a video"` / `"Listening to audio"` |
+| `exclude_paths` | *(empty)* | Semicolon-separated path substrings to exclude from Discord Rich Presence |
+
 ---
 
 ## Log & Data Files Created at Runtime

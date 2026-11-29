@@ -126,8 +126,8 @@ Copy-Item -Path "$env:APPDATA\mpv\backup-YYYYMMDD-HHMMSS\*" -Destination "$env:A
 
 Remove the installed files from your mpv config directory:
 - `mpv.conf`
-- `scripts/`: `SimpleHistory.lua`, `SmartCopyPaste_II.lua`, `SmartSkip.lua`, `UndoRedo.lua`, `osc.lua`, `thumbfast.lua`
-- `script-opts/`: `SimpleHistory.conf`, `SmartCopyPaste_II.conf`, `SmartSkip.conf`, `thumbfast.conf`
+- `scripts/`: `SimpleHistory.lua`, `SmartCopyPaste_II.lua`, `SmartSkip.lua`, `UndoRedo.lua`, `discord_rpc.lua`, `osc.lua`, `thumbfast.lua`
+- `script-opts/`: `SimpleHistory.conf`, `SmartCopyPaste_II.conf`, `SmartSkip.conf`, `discord_rpc.conf`, `thumbfast.conf`
 
 *(Optional)* Also remove generated log/chapter files if you no longer need them: `mpvHistory.log`, `mpvClipboard.log`, and the `chapters/` directory.
 
@@ -172,3 +172,10 @@ linux_paste=xclip -selection clipboard -o
 - Ensure `scripts/osc.lua` is installed alongside `scripts/thumbfast.lua` (both are installed automatically by `install.sh` / `install.ps1`).
 - Ensure `mpv` is in your system `PATH`, or set `mpv_path` in `script-opts/thumbfast.conf`.
 - Network stream thumbnails (e.g., YouTube) are disabled by default; set `network=yes` in `script-opts/thumbfast.conf` to enable them.
+
+### Discord Rich Presence Not Showing (`discord_rpc`)
+
+- You must use the **Discord desktop app** (Rich Presence uses local IPC and does not work with Discord in a browser).
+- In Discord, enable **Settings → Activity Privacy → Share your detected activities with others**.
+- **Linux (Debian/Ubuntu):** Stock `apt` builds of `mpv` are often linked against `liblua5.2` (without LuaJIT FFI). `discord_rpc.lua` automatically falls back to `python3` (standard library only, no `pip` packages needed) — ensure `python3` is installed.
+- **Linux (Flatpak/Snap Discord):** Supported automatically (`$XDG_RUNTIME_DIR/app/com.discordapp.Discord` and `$XDG_RUNTIME_DIR/snap.discord` are checked alongside `$XDG_RUNTIME_DIR` and `/tmp`). If Discord runs in a sandboxed Flatpak and still cannot be reached, make sure `mpv` itself is not isolated from `$XDG_RUNTIME_DIR` (for Flatpak `mpv`, grant access via `flatpak override --user --filesystem=xdg-run/app/com.discordapp.Discord:create io.mpv.Mpv`).

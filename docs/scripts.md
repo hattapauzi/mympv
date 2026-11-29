@@ -14,6 +14,7 @@ This document details every Lua script included in **mympv**, its bundled versio
 | [UndoRedo](#undoredo) | `2.2` | Undo and redo accidental timeline seeks | *(in-script)* | [Eisa01/mpv-scripts](https://github.com/Eisa01/mpv-scripts#undoredo) |
 | [thumbfast](#thumbfast) | — | High-performance on-the-fly timeline thumbnailer | [thumbfast.conf](../script-opts/thumbfast.conf) | [po5/thumbfast](https://github.com/po5/thumbfast) |
 | [osc.lua](#osclua-vanilla-osc-for-thumbfast) | — | Vanilla mpv OSC patched with `thumbfast` thumbnail support | *(optional `osc.conf`)* | [po5/thumbfast (vanilla-osc)](https://github.com/po5/thumbfast/blob/vanilla-osc/player/lua/osc.lua) |
+| [discord_rpc](#discord_rpc) | `1.0` | Cross-platform Discord Rich Presence via native IPC (Windows & Linux) | [discord_rpc.conf](../script-opts/discord_rpc.conf) | Built-in (`mympv`) |
 
 ---
 
@@ -94,3 +95,19 @@ High-performance, on-the-fly timeline thumbnail previewer with no background pre
 ## osc.lua (Vanilla OSC for thumbfast)
 
 A drop-in replacement for mpv's built-in On Screen Controller (`osc`) with `thumbfast` thumbnail rendering integrated. It automatically disables mpv's built-in `osc` (`osc=no`) and loads itself in its place.
+
+---
+
+## discord_rpc
+
+Cross-platform Discord Rich Presence script that connects directly to the local Discord desktop app over IPC without requiring external binaries or `pip` packages.
+
+### Key Features
+
+- **Cross-Platform Native IPC:** Uses LuaJIT FFI directly against Windows Named Pipes (`\\.\pipe\discord-ipc-*`) and Linux/macOS Unix Domain Sockets (including native, Flatpak, and Snap Discord paths). Automatically falls back to Python 3's standard library on non-LuaJIT Linux builds (such as stock Debian/Ubuntu `liblua5.2` mpv packages).
+- **Smart Activity Types:** Automatically displays **Watching** for video files and **Listening** for audio-only tracks (configurable to `watching`, `listening`, or `playing`).
+- **Live Progress Bar & Playback State:** Shows live elapsed/remaining timestamps while playing, pauses the timer with a `Paused (MM:SS / MM:SS)` indicator when paused, and reflects buffering, looping, chapters, playlist position, and playback speed.
+- **Filename Cleanup:** Automatically strips extensions, `[ReleaseGroup]` tags, resolution/codec tags, and dot separators from raw filenames while preserving embedded titles and stream titles.
+- **Privacy Controls:** Toggle live with `Ctrl+Shift+d`, hide titles (`hide_title=yes`), hide when idle/paused, or exclude specific folders with `exclude_paths`.
+
+See **[discord_rpc Keybinds](keybinds.md#discord_rpc)** and **[discord_rpc Configuration](configuration.md#discord_rpc-script-optsdiscord_rpcconf)** for details.

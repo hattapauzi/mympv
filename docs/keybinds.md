@@ -96,8 +96,18 @@ Configured directly in [`scripts/UndoRedo.lua`](../scripts/UndoRedo.lua).
 
 ---
 
+## discord_rpc
+
+Configured in [`script-opts/discord_rpc.conf`](../script-opts/discord_rpc.conf).
+
+| Keybind | Action | Description |
+| :--- | :--- | :--- |
+| `Ctrl+Shift+d` | `discord-rpc-toggle` | Toggle Discord Rich Presence on/off for the current session |
+
+---
+
 ## Customizing Keybinds
 
-- For `SmartSkip`, `SmartCopyPaste_II`, and `SimpleHistory`, edit the `*_keybind` entries in their matching [`script-opts/`](../script-opts/) `.conf` file.
+- For `SmartSkip`, `SmartCopyPaste_II`, `SimpleHistory`, and `discord_rpc`, edit the `*_keybind` entries in their matching [`script-opts/`](../script-opts/) `.conf` file.
 - For `UndoRedo`, edit the `mp.add_key_binding(...)` lines at the bottom of [`scripts/UndoRedo.lua`](../scripts/UndoRedo.lua).
 - Default mpv keybinds remain active via `input-default-bindings=yes` in [`mpv.conf`](../mpv.conf).
