@@ -4,6 +4,19 @@ Complete list of **effective keybinds** configured in **mympv**. All shortcuts r
 
 ---
 
+## In-player help
+
+Press `?` for a quick reference to common playback and mympv shortcuts. Press it again or press `Esc` to close. Help reads the keys from the running player each time it opens; it doesn't reload configuration files.
+
+Press `Ctrl+/` to toggle mpv’s full viewer of currently active bindings, including default and custom shortcuts. Use `Up` and `Down` to scroll.
+
+To move the quick cheat sheet to another key, add these lines to [`input.conf`](../input.conf):
+
+```conf
+g script-binding shortcut_help/toggle
+? ignore
+```
+
 ## SmartSkip
 
 Configured in [`script-opts/SmartSkip.conf`](../script-opts/SmartSkip.conf).
@@ -12,7 +25,7 @@ Configured in [`script-opts/SmartSkip.conf`](../script-opts/SmartSkip.conf).
 | :--- | :--- | :--- |
 | `>` | `smart-next` | Smart skip: silence-skip → next chapter → next playlist item (also proceeds an active auto-skip countdown) |
 | `<` | `smart-prev` | Smart previous: beginning → previous chapter → previous playlist item (also cancels an active auto-skip countdown) |
-| `?` | `silence-skip` | Fast-forward until audio silence is detected (press again to cancel) |
+| `Alt+/` | `silence-skip` | Fast-forward until audio silence is detected (press again to cancel) |
 | `Ctrl+Right` | `chapter-next` | Jump to next chapter, or next playlist item if none |
 | `Ctrl+Left` | `chapter-prev` | Jump to previous chapter, beginning of file, or previous playlist item |
 | `Enter` / `y` / `>` | Proceed Auto-Skip | Immediately skip during an active auto-skip countdown |

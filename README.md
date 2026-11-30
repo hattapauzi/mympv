@@ -8,6 +8,7 @@ A curated, cross-platform **mpv** configuration bundle for **Linux** and **Windo
 
 | Component | Description | Config |
 | :--- | :--- | :--- |
+| **[Shortcut Help](docs/scripts.md#shortcut-help)** | In-player cheat sheet that shows current bindings | [`input.conf`](input.conf) (optional remap) |
 | **[SmartSkip](docs/scripts.md#smartskip)** | Auto-skip intros/outros/previews, skip to silence, chapter editing, and playlist autoload | [`SmartSkip.conf`](script-opts/SmartSkip.conf) |
 | **[SmartCopyPaste_II](docs/scripts.md#smartcopypaste_ii)** | Copy/paste media paths, URLs, playlists, and timestamps with a searchable clipboard log | [`SmartCopyPaste_II.conf`](script-opts/SmartCopyPaste_II.conf) |
 | **[SimpleHistory](docs/scripts.md#simplehistory)** | Playback history, auto-resume on launch, incognito mode, and in-player history browser | [`SimpleHistory.conf`](script-opts/SimpleHistory.conf) |
@@ -52,6 +53,8 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 > [!TIP]
 > Pass `--symlink` (Linux) or `-Symlink` (Windows, requires Developer Mode or Administrator) so `git pull` updates your active mpv configuration automatically.
 
+Press `?` in mpv for a quick shortcut cheat sheet, or `Ctrl+/` for mpv’s full binding viewer.
+
 For manual installation, rollback instructions, and troubleshooting, see the **[Installation & Maintenance Guide](docs/installation.md)**.
 
 ---
@@ -81,6 +84,7 @@ mympv/
 │   ├── discord_rpc.lua         # Cross-platform Discord Rich Presence
 │   ├── osc.lua                 # Vanilla OSC with thumbfast + quality-menu integration
 │   ├── quality-menu.lua        # Interactive stream quality switcher
+│   ├── shortcut-help.lua       # Live shortcut cheat sheet (? to open)
 │   └── thumbfast.lua
 ├── script-opts/                # Pre-configured options for each script
 │   ├── SimpleHistory.conf

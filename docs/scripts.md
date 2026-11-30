@@ -8,6 +8,7 @@ This document details every Lua script included in **mympv**, its bundled versio
 
 | Script | Bundled Version | Purpose | Config File | Upstream |
 | :--- | :--- | :--- | :--- | :--- |
+| [Shortcut Help](#shortcut-help) | — | In-player cheat sheet with live key lookup | [`input.conf`](../input.conf) (optional remap) | Built-in (`mympv`) |
 | [SmartSkip](#smartskip) | `1.2` | Auto-skip intros/outros, silence skip, chapter editing, autoload | [SmartSkip.conf](../script-opts/SmartSkip.conf) | [Eisa01/mpv-scripts](https://github.com/Eisa01/mpv-scripts#smartskip) |
 | [SmartCopyPaste_II](#smartcopypaste_ii) | `3.2.1` | Smart clipboard copy/paste with timestamps and LogManager | [SmartCopyPaste_II.conf](../script-opts/SmartCopyPaste_II.conf) | [Eisa01/mpv-scripts](https://github.com/Eisa01/mpv-scripts#smartcopypaste_ii) |
 | [SimpleHistory](#simplehistory) | `1.1.6` | Playback history, auto-resume, incognito mode, and LogManager | [SimpleHistory.conf](../script-opts/SimpleHistory.conf) | [Eisa01/mpv-scripts](https://github.com/Eisa01/mpv-scripts#simplehistory) |
@@ -18,6 +19,10 @@ This document details every Lua script included in **mympv**, its bundled versio
 | [discord_rpc](#discord_rpc) | `1.0` | Cross-platform Discord Rich Presence via native IPC (Windows & Linux) | [discord_rpc.conf](../script-opts/discord_rpc.conf) | Built-in (`mympv`) |
 
 ---
+
+## Shortcut Help
+
+Press `?` to see common playback and mympv shortcuts. The overlay reads active keys from the running player every time it opens. `?` or `Esc` closes it without interrupting playback. See [In-player help](keybinds.md#in-player-help) for remapping instructions.
 
 ## SmartSkip
 
