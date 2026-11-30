@@ -315,7 +315,7 @@ local function extract_url_host(path)
     if not host then
         return nil
     end
-    host = host:gsub("^www%.", ""):lower()
+    host = host:lower():gsub("^www%.", "")
     if host == "music.youtube.com" then
         return "YouTube Music"
     elseif host == "youtu.be" or host == "youtube.com" or host == "m.youtube.com" or host == "youtube-nocookie.com" then
@@ -1336,6 +1336,19 @@ local function build_assets(small_image, small_text)
     return assets
 end
 
+local function get_metadata_value(...)
+    for i = 1, select("#", ...) do
+        local val = mp.get_property("metadata/by-key/" .. select(i, ...))
+        if val then
+            val = trim(val)
+            if #val > 0 then
+                return val
+            end
+        end
+    end
+    return nil
+end
+
 local function build_activity()
     local incognito_behavior = resolve_incognito_behavior()
     if incognito_active and incognito_behavior == "hide" then
@@ -1374,13 +1387,10 @@ local function build_activity()
 
     local media_title = mp.get_property("media-title")
     local filename = mp.get_property("filename")
-    local meta_artist = mp.get_property("metadata/by-key/artist") or mp.get_property("metadata/by-key/ARTIST")
-    local meta_title = mp.get_property("metadata/by-key/title") or mp.get_property("metadata/by-key/TITLE")
-    local meta_album = mp.get_property("metadata/by-key/album") or mp.get_property("metadata/by-key/ALBUM")
-    local meta_uploader = mp.get_property("metadata/by-key/uploader")
-        or mp.get_property("metadata/by-key/UPLOADER")
-        or mp.get_property("metadata/by-key/channel")
-        or mp.get_property("metadata/by-key/CHANNEL")
+    local meta_artist = get_metadata_value("artist", "ARTIST")
+    local meta_title = get_metadata_value("title", "TITLE")
+    local meta_album = get_metadata_value("album", "ALBUM")
+    local meta_uploader = get_metadata_value("uploader", "UPLOADER", "channel", "CHANNEL")
 
     -- Build details (main line)
     local effective_hide_title = opts.hide_title or (incognito_active and incognito_behavior == "mask")

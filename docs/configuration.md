@@ -70,7 +70,7 @@ Notable settings enabled in **mympv**:
 | Option | Value | Behavior |
 | :--- | :--- | :--- |
 | `device` | `auto` | Auto-detects Linux, Windows, or macOS |
-| `linux_copy` / `linux_paste` | `xclip ...` | Uses `xclip` on Linux (switch to `wl-copy` / `wl-paste` on Wayland) |
+| `linux_copy` / `linux_paste` | `wl-copy` / `wl-paste -n` | Uses `wl-clipboard` on Linux/Wayland (switch to `xclip` on X11) |
 | `windows_copy` / `windows_paste` | `powershell` | Uses PowerShell clipboard commands on Windows |
 | `copy_time_method` | `all` | Includes current playback timestamp when copying local files and URLs |
 | `running_paste_behavior` | `playlist` | Appends pasted items to the playlist when a video is already playing |

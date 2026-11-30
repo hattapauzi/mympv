@@ -24,7 +24,7 @@ A curated, cross-platform **mpv** configuration bundle for **Linux** and **Windo
 
 - **[mpv](https://mpv.io/installation/)** installed and available in your `PATH`.
 - **Git** to clone this repository.
-- **Linux (X11):** `xclip` installed for clipboard support (Wayland users: see [Wayland clipboard setup](docs/installation.md#linux-clipboard-x11-vs-wayland)).
+- **Linux (Wayland):** `wl-clipboard` (`wl-copy` / `wl-paste`) installed for clipboard support (X11 users: see [X11 clipboard setup](docs/installation.md#linux-clipboard-x11-vs-wayland)).
 - **Windows:** A recent mpv build is recommended (e.g., [mpv-x86_64-windows-msvc](https://nightly.link/mpv-player/mpv/workflows/build/master/mpv-x86_64-windows-msvc.zip) from [GitHub CI builds](https://nightly.link/mpv-player/mpv/workflows/build/master)).
 
 ### Install

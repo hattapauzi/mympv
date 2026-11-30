@@ -10,7 +10,7 @@ This guide covers prerequisites, automatic and manual installation, symlink work
 | :--- | :--- | :--- | :--- |
 | **[mpv](https://mpv.io/installation/)** | Required | Required | Must be installed and available in `PATH` |
 | **Git** | Required | Required | Used to clone and update this repository |
-| **`xclip`** | Recommended | Not needed | Required by `SmartCopyPaste_II` on X11 (see [Wayland note](#linux-clipboard-x11-vs-wayland)) |
+| **`wl-clipboard`** | Recommended | Not needed | Required by `SmartCopyPaste_II` on Wayland (see [X11 note](#linux-clipboard-x11-vs-wayland)) |
 | **PowerShell** | Not needed | Included | Used by `install.ps1` and `SmartCopyPaste_II` |
 
 ---
@@ -153,18 +153,18 @@ If neither is available, run `install.ps1` without `-Symlink` to copy files inst
 
 ### Linux: Clipboard (`X11` vs `Wayland`)
 
-`SmartCopyPaste_II` defaults to `xclip` on Linux:
+`SmartCopyPaste_II` defaults to `wl-clipboard` (Wayland) on Linux:
 
 ```ini
-linux_copy=xclip -silent -selection clipboard -in
-linux_paste=xclip -selection clipboard -o
+linux_copy=wl-copy
+linux_paste=wl-paste -n
 ```
 
-- **X11 users:** Ensure `xclip` is installed via your package manager (e.g., `sudo apt install xclip`, `sudo pacman -S xclip`).
-- **Wayland users:** Install `wl-clipboard` and update `script-opts/SmartCopyPaste_II.conf`:
+- **Wayland users:** Ensure `wl-clipboard` is installed via your package manager (e.g., `sudo apt install wl-clipboard`, `sudo pacman -S wl-clipboard`).
+- **X11 users:** Install `xclip` and update `script-opts/SmartCopyPaste_II.conf`:
   ```ini
-  linux_copy=wl-copy
-  linux_paste=wl-paste
+  linux_copy=xclip -silent -selection clipboard -in
+  linux_paste=xclip -selection clipboard -o
   ```
 
 ### Thumbnails Not Appearing (`thumbfast`)
