@@ -315,7 +315,12 @@ local function extract_url_host(path)
     if not host then
         return nil
     end
-    host = host:gsub("^www%.", "")
+    host = host:gsub("^www%.", ""):lower()
+    if host == "music.youtube.com" then
+        return "YouTube Music"
+    elseif host == "youtu.be" or host == "youtube.com" or host == "m.youtube.com" or host == "youtube-nocookie.com" then
+        return "YouTube"
+    end
     return host
 end
 
@@ -1372,6 +1377,10 @@ local function build_activity()
     local meta_artist = mp.get_property("metadata/by-key/artist") or mp.get_property("metadata/by-key/ARTIST")
     local meta_title = mp.get_property("metadata/by-key/title") or mp.get_property("metadata/by-key/TITLE")
     local meta_album = mp.get_property("metadata/by-key/album") or mp.get_property("metadata/by-key/ALBUM")
+    local meta_uploader = mp.get_property("metadata/by-key/uploader")
+        or mp.get_property("metadata/by-key/UPLOADER")
+        or mp.get_property("metadata/by-key/channel")
+        or mp.get_property("metadata/by-key/CHANNEL")
 
     -- Build details (main line)
     local effective_hide_title = opts.hide_title or (incognito_active and incognito_behavior == "mask")
@@ -1415,14 +1424,19 @@ local function build_activity()
             end
             state_parts[#state_parts + 1] = artist_str
         else
+            local uploader = meta_uploader and trim(meta_uploader) or nil
             local chapter = opts.show_chapter and mp.get_property("chapter-metadata/title") or nil
-            if chapter and #trim(chapter) > 0 and trim(chapter) ~= details then
-                state_parts[#state_parts + 1] = trim(chapter)
-            else
-                local host = extract_url_host(path)
-                if host then
-                    state_parts[#state_parts + 1] = host
-                end
+            chapter = chapter and trim(chapter) or nil
+            local host = extract_url_host(path)
+
+            if uploader and #uploader > 0 and uploader ~= details then
+                state_parts[#state_parts + 1] = uploader
+            end
+
+            if chapter and #chapter > 0 and chapter ~= details and chapter ~= uploader then
+                state_parts[#state_parts + 1] = chapter
+            elseif host then
+                state_parts[#state_parts + 1] = host
             end
         end
     end
@@ -1680,6 +1694,8 @@ local watched_properties = {
     "pause",
     "paused-for-cache",
     "media-title",
+    "metadata/by-key/uploader",
+    "metadata/by-key/channel",
     "chapter-metadata/title",
     "speed",
     "loop-file",
