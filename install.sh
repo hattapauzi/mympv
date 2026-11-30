@@ -12,7 +12,7 @@ usage() {
     cat <<EOF
 Usage: $(basename "$0") [OPTIONS]
 
-Install mympv configuration files (mpv.conf, scripts/, script-opts/) on Linux.
+Install mympv configuration files (mpv.conf, input.conf, scripts/, script-opts/) on Linux.
 
 Options:
   -t, --target DIR   Install to a custom mpv config directory
@@ -54,7 +54,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Verify required source files exist
-for required in "mpv.conf" "scripts" "script-opts"; do
+for required in "mpv.conf" "input.conf" "scripts" "script-opts"; do
     if [[ ! -e "$SCRIPT_DIR/$required" ]]; then
         echo "Error: Expected '$required' in $SCRIPT_DIR" >&2
         exit 1
@@ -118,6 +118,7 @@ echo "Installing mympv configs to: $TARGET_DIR"
 mkdir -p "$TARGET_DIR/scripts" "$TARGET_DIR/script-opts"
 
 install_item "$SCRIPT_DIR/mpv.conf" "mpv.conf"
+install_item "$SCRIPT_DIR/input.conf" "input.conf"
 
 shopt -s nullglob
 for file in "$SCRIPT_DIR/scripts"/*; do

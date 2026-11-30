@@ -30,7 +30,7 @@ cd mympv
 ./install.sh
 ```
 
-By default, `install.sh` installs `mpv.conf`, `scripts/`, and `script-opts/` into `${XDG_CONFIG_HOME:-$HOME/.config}/mpv`.
+By default, `install.sh` installs `mpv.conf`, `input.conf`, `scripts/`, and `script-opts/` into `${XDG_CONFIG_HOME:-$HOME/.config}/mpv`.
 
 #### Options (`install.sh`)
 
@@ -57,7 +57,7 @@ By default, `install.sh` installs `mpv.conf`, `scripts/`, and `script-opts/` int
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-By default, `install.ps1` installs `mpv.conf`, `scripts/`, and `script-opts/` into `%APPDATA%\mpv`.
+By default, `install.ps1` installs `mpv.conf`, `input.conf`, `scripts/`, and `script-opts/` into `%APPDATA%\mpv`.
 
 #### Options (`install.ps1`)
 
@@ -81,7 +81,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Symlink
 
 ## Manual Installation
 
-If you prefer not to run the installer scripts, copy `mpv.conf`, `scripts/`, and `script-opts/` into your mpv configuration directory (create it if it does not exist):
+If you prefer not to run the installer scripts, copy `mpv.conf`, `input.conf`, `scripts/`, and `script-opts/` into your mpv configuration directory (create it if it does not exist):
 
 - **Linux:** `~/.config/mpv/` (or `$XDG_CONFIG_HOME/mpv/`)
 - **Windows:** `%APPDATA%\mpv\` (or `<mpv-folder>\portable_config\` for portable builds)
@@ -125,9 +125,9 @@ Copy-Item -Path "$env:APPDATA\mpv\backup-YYYYMMDD-HHMMSS\*" -Destination "$env:A
 ### Uninstalling
 
 Remove the installed files from your mpv config directory:
-- `mpv.conf`
-- `scripts/`: `SimpleHistory.lua`, `SmartCopyPaste_II.lua`, `SmartSkip.lua`, `UndoRedo.lua`, `discord_rpc.lua`, `osc.lua`, `thumbfast.lua`
-- `script-opts/`: `SimpleHistory.conf`, `SmartCopyPaste_II.conf`, `SmartSkip.conf`, `discord_rpc.conf`, `thumbfast.conf`
+- `mpv.conf`, `input.conf`
+- `scripts/`: `SimpleHistory.lua`, `SmartCopyPaste_II.lua`, `SmartSkip.lua`, `UndoRedo.lua`, `discord_rpc.lua`, `osc.lua`, `quality-menu.lua`, `thumbfast.lua`
+- `script-opts/`: `SimpleHistory.conf`, `SmartCopyPaste_II.conf`, `SmartSkip.conf`, `discord_rpc.conf`, `quality-menu.conf`, `thumbfast.conf`
 
 *(Optional)* Also remove generated log/chapter files if you no longer need them: `mpvHistory.log`, `mpvClipboard.log`, and the `chapters/` directory.
 

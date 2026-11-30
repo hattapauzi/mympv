@@ -12,9 +12,10 @@ A curated, cross-platform **mpv** configuration bundle for **Linux** and **Windo
 | **[SmartCopyPaste_II](docs/scripts.md#smartcopypaste_ii)** | Copy/paste media paths, URLs, playlists, and timestamps with a searchable clipboard log | [`SmartCopyPaste_II.conf`](script-opts/SmartCopyPaste_II.conf) |
 | **[SimpleHistory](docs/scripts.md#simplehistory)** | Playback history, auto-resume on launch, incognito mode, and in-player history browser | [`SimpleHistory.conf`](script-opts/SimpleHistory.conf) |
 | **[UndoRedo](docs/scripts.md#undoredo)** | Undo and redo accidental timeline seeks | *(in-script)* |
-| **[thumbfast](docs/scripts.md#thumbfast)** + **[osc.lua](docs/scripts.md#osclua-vanilla-osc-for-thumbfast)** | On-the-fly timeline hover thumbnails with a drop-in patched vanilla OSC | [`thumbfast.conf`](script-opts/thumbfast.conf) |
+| **[thumbfast](docs/scripts.md#thumbfast)** + **[osc.lua](docs/scripts.md#osclua-vanilla-osc-for-thumbfast)** | On-the-fly timeline hover thumbnails and clickable stream quality button on a patched vanilla OSC | [`thumbfast.conf`](script-opts/thumbfast.conf) |
+| **[quality-menu](docs/scripts.md#quality-menu)** | Interactive on-the-fly video and audio stream quality switcher (yt-dlp / YouTube) | [`quality-menu.conf`](script-opts/quality-menu.conf) |
 | **[discord_rpc](docs/scripts.md#discord_rpc)** | Cross-platform Discord Rich Presence (title, progress bar, play/pause, auto Watching/Listening) | [`discord_rpc.conf`](script-opts/discord_rpc.conf) |
-| **[`mpv.conf`](mpv.conf)** | Baseline player settings (`fs=yes`, `hwdec=auto`, `input-default-bindings=yes`) | [`mpv.conf`](mpv.conf) |
+| **[`mpv.conf`](mpv.conf)** + **[`input.conf`](input.conf)** | Baseline player settings (`fs=yes`, `hwdec=auto`, 1080p default stream cap) and script keybinds | [`mpv.conf`](mpv.conf), [`input.conf`](input.conf) |
 
 ---
 
@@ -69,6 +70,7 @@ For manual installation, rollback instructions, and troubleshooting, see the **[
 ```text
 mympv/
 ├── mpv.conf                    # Core mpv player configuration
+├── input.conf                  # Script keybindings (quality-menu)
 ├── install.sh                  # Linux installer (copy/symlink + auto-backup)
 ├── install.ps1                 # Windows PowerShell installer (copy/symlink + auto-backup)
 ├── scripts/                    # Bundled Lua scripts
@@ -77,13 +79,15 @@ mympv/
 │   ├── SmartSkip.lua
 │   ├── UndoRedo.lua
 │   ├── discord_rpc.lua         # Cross-platform Discord Rich Presence
-│   ├── osc.lua                 # Vanilla OSC with thumbfast integration
+│   ├── osc.lua                 # Vanilla OSC with thumbfast + quality-menu integration
+│   ├── quality-menu.lua        # Interactive stream quality switcher
 │   └── thumbfast.lua
 ├── script-opts/                # Pre-configured options for each script
 │   ├── SimpleHistory.conf
 │   ├── SmartCopyPaste_II.conf
 │   ├── SmartSkip.conf
 │   ├── discord_rpc.conf
+│   ├── quality-menu.conf
 │   └── thumbfast.conf
 └── docs/                       # Detailed documentation
     ├── installation.md         # Install options, updates, rollback & troubleshooting
@@ -112,5 +116,6 @@ This repository bundles and configures scripts created by:
 
 - **[Eisa01/mpv-scripts](https://github.com/Eisa01/mpv-scripts)** — `SmartSkip`, `SmartCopyPaste_II`, `SimpleHistory`, `UndoRedo` *(BSD 2-Clause)*
 - **[po5/thumbfast](https://github.com/po5/thumbfast)** — `thumbfast` and patched `osc.lua` *(MPL 2.0)*
+- **[christoph-heinrich/mpv-quality-menu](https://github.com/christoph-heinrich/mpv-quality-menu)** — `quality-menu` and OSC quality button patch *(GPL 3.0)*
 
 This repository's configuration and installer scripts are licensed under the [MIT License](LICENSE).

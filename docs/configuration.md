@@ -6,12 +6,13 @@ This guide explains the core mpv settings and script options pre-configured in *
 
 ## Core `mpv.conf` Settings
 
-[mpv.conf](../mpv.conf) contains three baseline player settings:
+[mpv.conf](../mpv.conf) contains four baseline player settings:
 
 ```ini
 input-default-bindings=yes
 fs=yes
 hwdec=auto
+ytdl-format=bestvideo[height<=?1080]+bestaudio/best[height<=?1080]
 ```
 
 | Option | Value | Effect |
@@ -19,6 +20,7 @@ hwdec=auto
 | `input-default-bindings` | `yes` | Keeps mpv's default keyboard bindings enabled alongside script keybinds |
 | `fs` | `yes` | Launches mpv in fullscreen mode by default |
 | `hwdec` | `auto` | Enables automatic hardware video decoding when supported |
+| `ytdl-format` | `bestvideo[height<=?1080]+bestaudio/best[height<=?1080]` | Caps initial network streams (e.g., YouTube) at 1080p; you can still switch higher (e.g., 4K) or lower on the fly via `quality-menu` (`F`) |
 
 To disable fullscreen on startup, change `fs=yes` to `fs=no` in `mpv.conf`.
 
@@ -88,6 +90,18 @@ Notable settings enabled in **mympv**:
 | `audio` | `no` | Disabled for audio-only files |
 | `hwdec` | `no` | Software decoding for thumbnailer (more reliable across GPUs) |
 | `mpv_path` | `mpv` | Executable name/path used to spawn the thumbnailer |
+
+### quality-menu ([`script-opts/quality-menu.conf`](../script-opts/quality-menu.conf))
+
+Uses upstream defaults in **mympv**, with `F` / `Alt+f` bound in [`input.conf`](../input.conf):
+
+| Option | Value | Behavior |
+| :--- | :--- | :--- |
+| `fetch_formats` | `yes` | Queries `yt-dlp` for live available formats |
+| `start_with_menu` | `no` | Opens only on demand via `F`, `Alt+f`, or the OSC `≚` button |
+| `menu_timeout` | `6` | Auto-closes the menu after 6 seconds of inactivity (`0` to disable) |
+| `hide_identical_columns` | `yes` | Hides format columns that are identical across all entries |
+| `sort_video` / `sort_audio` | `height,fps,tbr,size,format_id` / `asr,tbr,size,format_id` | Default format sort order |
 
 ### UndoRedo ([`scripts/UndoRedo.lua`](../scripts/UndoRedo.lua))
 

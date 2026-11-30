@@ -93,6 +93,21 @@ Configured directly in [`scripts/UndoRedo.lua`](../scripts/UndoRedo.lua).
 ## thumbfast + osc.lua
 
 - **Hover over timeline seek bar** — Displays on-the-fly video preview thumbnails.
+- **Click `≚` button on OSC bar** — Left-click opens the video quality menu; right-click opens the audio quality menu.
+
+---
+
+## quality-menu
+
+Configured in [`input.conf`](../input.conf) and [`script-opts/quality-menu.conf`](../script-opts/quality-menu.conf).
+
+| Keybind | Action | Description |
+| :--- | :--- | :--- |
+| `F` | `quality_menu/video_formats_toggle` | Open/close the video stream quality menu |
+| `Alt+f` | `quality_menu/audio_formats_toggle` | Open/close the audio stream quality menu |
+| `Up` / `Down` / Mouse Wheel | Move cursor | Navigate formats while the menu is open |
+| `Enter` / Left Click | Select format | Switch to the highlighted format and reload at current timestamp |
+| `Esc` / Right Click | Close menu | Close the quality menu |
 
 ---
 
@@ -109,5 +124,6 @@ Configured in [`script-opts/discord_rpc.conf`](../script-opts/discord_rpc.conf).
 ## Customizing Keybinds
 
 - For `SmartSkip`, `SmartCopyPaste_II`, `SimpleHistory`, and `discord_rpc`, edit the `*_keybind` entries in their matching [`script-opts/`](../script-opts/) `.conf` file.
+- For `quality-menu`, edit [`input.conf`](../input.conf) for open/toggle bindings and [`script-opts/quality-menu.conf`](../script-opts/quality-menu.conf) for in-menu navigation bindings.
 - For `UndoRedo`, edit the `mp.add_key_binding(...)` lines at the bottom of [`scripts/UndoRedo.lua`](../scripts/UndoRedo.lua).
 - Default mpv keybinds remain active via `input-default-bindings=yes` in [`mpv.conf`](../mpv.conf).

@@ -13,7 +13,8 @@ This document details every Lua script included in **mympv**, its bundled versio
 | [SimpleHistory](#simplehistory) | `1.1.6` | Playback history, auto-resume, incognito mode, and LogManager | [SimpleHistory.conf](../script-opts/SimpleHistory.conf) | [Eisa01/mpv-scripts](https://github.com/Eisa01/mpv-scripts#simplehistory) |
 | [UndoRedo](#undoredo) | `2.2` | Undo and redo accidental timeline seeks | *(in-script)* | [Eisa01/mpv-scripts](https://github.com/Eisa01/mpv-scripts#undoredo) |
 | [thumbfast](#thumbfast) | — | High-performance on-the-fly timeline thumbnailer | [thumbfast.conf](../script-opts/thumbfast.conf) | [po5/thumbfast](https://github.com/po5/thumbfast) |
-| [osc.lua](#osclua-vanilla-osc-for-thumbfast) | — | Vanilla mpv OSC patched with `thumbfast` thumbnail support | *(optional `osc.conf`)* | [po5/thumbfast (vanilla-osc)](https://github.com/po5/thumbfast/blob/vanilla-osc/player/lua/osc.lua) |
+| [osc.lua](#osclua-vanilla-osc-for-thumbfast) | — | Vanilla mpv OSC patched with `thumbfast` thumbnails and `quality-menu` button | *(optional `osc.conf`)* | [po5/thumbfast (vanilla-osc)](https://github.com/po5/thumbfast/blob/vanilla-osc/player/lua/osc.lua) |
+| [quality-menu](#quality-menu) | `4.2.1` | Interactive on-the-fly video/audio stream quality switcher (yt-dlp) | [quality-menu.conf](../script-opts/quality-menu.conf) | [christoph-heinrich/mpv-quality-menu](https://github.com/christoph-heinrich/mpv-quality-menu) |
 | [discord_rpc](#discord_rpc) | `1.0` | Cross-platform Discord Rich Presence via native IPC (Windows & Linux) | [discord_rpc.conf](../script-opts/discord_rpc.conf) | Built-in (`mympv`) |
 
 ---
@@ -94,7 +95,21 @@ High-performance, on-the-fly timeline thumbnail previewer with no background pre
 
 ## osc.lua (Vanilla OSC for thumbfast)
 
-A drop-in replacement for mpv's built-in On Screen Controller (`osc`) with `thumbfast` thumbnail rendering integrated. It automatically disables mpv's built-in `osc` (`osc=no`) and loads itself in its place.
+A drop-in replacement for mpv's built-in On Screen Controller (`osc`) with `thumbfast` thumbnail rendering and the `quality-menu` OSC button (`≚`) integrated. It automatically disables mpv's built-in `osc` (`osc=no`) and loads itself in its place.
+
+---
+
+## quality-menu
+
+Interactive OSD menu for switching streamed video and audio formats (`ytdl-format`) on the fly without losing your playback position (requires mpv `0.39.0+` and `yt-dlp`).
+
+### Key Features
+
+- **Live Format List:** Queries `yt-dlp` for all available resolutions, frame rates, codecs, bitrates, and sizes, automatically hiding columns identical across all formats.
+- **Per-URL Session Memory:** Remembers your chosen format for each URL during the current session.
+- **Keyboard & OSC Controls:** Open with `F` (video) or `Alt+f` (audio) via [`input.conf`](../input.conf), or click the `≚` button on the OSC bottombar (left-click: video, right-click: audio).
+
+See **[quality-menu Keybinds](keybinds.md#quality-menu)** and **[quality-menu Configuration](configuration.md#quality-menu-script-optsquality-menuconf)** for details.
 
 ---
 

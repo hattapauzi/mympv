@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Install mympv configuration files (mpv.conf, scripts/, script-opts/) on Windows.
+    Install mympv configuration files (mpv.conf, input.conf, scripts/, script-opts/) on Windows.
 
 .PARAMETER Target
     Custom mpv config directory. Defaults to "$env:APPDATA\mpv".
@@ -39,7 +39,7 @@ if ([string]::IsNullOrWhiteSpace($Target)) {
 $ScriptDir = [System.IO.Path]::GetFullPath((Resolve-Path -LiteralPath $PSScriptRoot).ProviderPath).TrimEnd('\', '/')
 
 # Verify required source files exist
-foreach ($required in @("mpv.conf", "scripts", "script-opts")) {
+foreach ($required in @("mpv.conf", "input.conf", "scripts", "script-opts")) {
     $reqPath = Join-Path $ScriptDir $required
     if (-not (Test-Path -LiteralPath $reqPath)) {
         Write-Error "Expected '$required' in $ScriptDir"
@@ -155,6 +155,7 @@ if ($Symlink) {
 }
 
 Install-ConfigItem -Src (Join-Path $ScriptDir "mpv.conf") -RelPath "mpv.conf"
+Install-ConfigItem -Src (Join-Path $ScriptDir "input.conf") -RelPath "input.conf"
 
 Get-ChildItem -LiteralPath (Join-Path $ScriptDir "scripts") -File | ForEach-Object {
     Install-ConfigItem -Src $_.FullName -RelPath (Join-Path "scripts" $_.Name)
