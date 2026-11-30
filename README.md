@@ -11,7 +11,7 @@ A curated, cross-platform **mpv** configuration bundle for **Linux** and **Windo
 | **[Shortcut Help](docs/scripts.md#shortcut-help)** | In-player cheat sheet that shows current bindings | [`input.conf`](input.conf) (optional remap) |
 | **[SmartSkip](docs/scripts.md#smartskip)** | Auto-skip intros/outros/previews, skip to silence, chapter editing, and playlist autoload | [`SmartSkip.conf`](script-opts/SmartSkip.conf) |
 | **[SmartCopyPaste_II](docs/scripts.md#smartcopypaste_ii)** | Copy/paste media paths, URLs, playlists, and timestamps with a searchable clipboard log | [`SmartCopyPaste_II.conf`](script-opts/SmartCopyPaste_II.conf) |
-| **[SimpleHistory](docs/scripts.md#simplehistory)** | Playback history, auto-resume on launch, incognito mode, and in-player history browser | [`SimpleHistory.conf`](script-opts/SimpleHistory.conf) |
+| **[SimpleHistory](docs/scripts.md#simplehistory)** | Playback history, manual resume, incognito mode, and in-player history browser | [`SimpleHistory.conf`](script-opts/SimpleHistory.conf) |
 | **[UndoRedo](docs/scripts.md#undoredo)** | Undo and redo accidental timeline seeks | *(in-script)* |
 | **[thumbfast](docs/scripts.md#thumbfast)** + **[osc.lua](docs/scripts.md#osclua-vanilla-osc-for-thumbfast)** | On-the-fly timeline hover thumbnails and clickable stream quality button on a patched vanilla OSC | [`thumbfast.conf`](script-opts/thumbfast.conf) |
 | **[quality-menu](docs/scripts.md#quality-menu)** | Interactive on-the-fly video and audio stream quality switcher (yt-dlp / YouTube) | [`quality-menu.conf`](script-opts/quality-menu.conf) |

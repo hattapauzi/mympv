@@ -53,7 +53,7 @@ Notable settings enabled in **mympv**:
 
 | Option | Value | Behavior |
 | :--- | :--- | :--- |
-| `startup_idle_behavior` | `resume` | Automatically resumes the last played file when launching mpv idle |
+| `startup_idle_behavior` | `none` | Does not automatically play the last item when launching mpv idle |
 | `auto_run_list_idle` | `recents` | Opens the recent history list when mpv is idle |
 | `resume_option` | `notification` | Shows an OSD prompt to resume previously watched files |
 | `resume_offset` | `-0.65` | Rewinds 0.65s before the saved resume point for context |
@@ -63,7 +63,7 @@ Notable settings enabled in **mympv**:
 | `history_incognito_mode_keybind` | `["ctrl+shift+n"]` | Toggles incognito mode with `Ctrl+Shift+n` |
 
 > [!TIP]
-> If you prefer mpv to stay on the blank idle screen when launched without a file, set `startup_idle_behavior=none` and `auto_run_list_idle=none` in `script-opts/SimpleHistory.conf`.
+> If you prefer mpv to stay on the blank idle screen when launched without a file, set `auto_run_list_idle=none` in `script-opts/SimpleHistory.conf`.
 
 ### SmartCopyPaste_II ([`script-opts/SmartCopyPaste_II.conf`](../script-opts/SmartCopyPaste_II.conf))
 

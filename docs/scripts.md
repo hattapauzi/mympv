@@ -67,7 +67,7 @@ Logs playback history and timestamps so you can resume where you left off, brows
 
 ### Key Features
 
-- **Auto-Resume on Launch:** Configured in `mympv` with `startup_idle_behavior=resume` and `auto_run_list_idle=recents`.
+- **Idle Launch:** Opens Recents without starting playback (`startup_idle_behavior=none`, `auto_run_list_idle=recents`).
 - **Position Resume:** Saves playback positions to `<mpv-config>/mpvHistory.log` and prompts to resume when reopening a file (`resume_offset=-0.65`s).
 - **Incognito Mode:** Temporarily pauses history logging, removes the current entry when toggled on, and notifies `discord_rpc` to hide Discord Rich Presence automatically.
 - **Blacklist / Whitelist:** Exclude (or exclusively include) specific paths, extensions, domains, or protocols.
