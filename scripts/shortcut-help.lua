@@ -88,6 +88,36 @@ end
 local overlay = mp.create_osd_overlay('ass-events')
 overlay.res_x, overlay.res_y = 1280, 720
 local visible = false
+local switching, queued
+
+local function stats_visible()
+    -- shortcut: stats has no visibility property; revisit if mpv changes its temporary bindings.
+    for _, binding in ipairs(mp.get_property_native('input-bindings') or {}) do
+        if binding.priority >= 0 and binding.owner == 'stats'
+            and binding.cmd:find('script-binding stats/__forced_', 1, true) then
+            return true
+        end
+    end
+    return false
+end
+
+local function switch_stats(target, showing, on_ready)
+    switching = true
+    mp.commandv('script-binding', 'stats/' .. target)
+    -- Stats runs in another Lua script. Wait for its bindings to settle before switching again.
+    local function check(attempts)
+        local ready = stats_visible() == showing
+        if not ready and attempts > 0 then
+            mp.add_timeout(0.02, function() check(attempts - 1) end)
+            return
+        end
+        local next_action = queued
+        switching, queued = false, nil
+        if next_action then next_action()
+        elseif ready and on_ready then on_ready() end
+    end
+    mp.add_timeout(0.02, function() check(49) end)
+end
 
 local function close()
     overlay:remove()
@@ -95,11 +125,9 @@ local function close()
     visible = false
 end
 
-local function toggle()
-    if visible then return close() end
-
+local function open()
     local rows = collect_rows(mp.get_property_native('input-bindings'))
-    local lines = {'{\\an7\\pos(36,30)\\fs23\\bord3\\shad1}{\\fs32\\b1}Shortcut help{\\b0\\fs23}'}
+    local lines = {'{\\an7\\pos(36,30)\\fs23\\bord3\\shad1}{\\fs32\\b1}Cheatsheet{\\b0\\fs23}'}
     local group
     for _, row in ipairs(rows) do
         if row.group ~= group then
@@ -116,4 +144,21 @@ local function toggle()
     visible = true
 end
 
+local function toggle()
+    if switching then queued = toggle
+    elseif visible then close()
+    elseif stats_visible() then switch_stats('display-stats-toggle', false, open)
+    else open() end
+end
+
+local function toggle_full()
+    if switching then
+        queued = toggle_full
+        return
+    end
+    if visible then close() end
+    switch_stats('display-page-4-toggle', not stats_visible())
+end
+
 mp.add_key_binding('?', 'toggle', toggle)
+mp.add_key_binding(nil, 'full', toggle_full)

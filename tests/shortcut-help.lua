@@ -1,7 +1,10 @@
-local bindings, visible
+local bindings, visible, stats_visible, stats_request, timer
 local handlers = {}
 local overlay = {
-    update = function() visible = true end,
+    update = function()
+        assert(not stats_visible, 'Cheatsheet opened over the full viewer')
+        visible = true
+    end,
     remove = function() visible = false end,
 }
 local function register(key, name, callback, forced)
@@ -14,8 +17,18 @@ mp = {
     end,
     get_property_native = function(name, fallback)
         assert(name == 'input-bindings')
+        if stats_visible then
+            return {{key = 'ESC', cmd = 'nonscalable script-binding stats/__forced_ESC',
+                     owner = 'stats', is_weak = false, priority = 20}}
+        end
         return bindings or fallback
     end,
+    commandv = function(command, target)
+        assert(command == 'script-binding')
+        assert(not stats_request, 'sent another stats command before the first took effect')
+        stats_request = target
+    end,
+    add_timeout = function(_, callback) timer = callback end,
     command_native = function(args)
         assert(args[1] == 'escape-ass')
         return args[2]
@@ -61,6 +74,7 @@ bindings = {
 }
 toggle.callback()
 assert(visible and handlers.close.key == 'ESC')
+assert(overlay.data:find('Cheatsheet', 1, true), 'expected the Cheatsheet title')
 expect('Play / pause', 'P')
 expect('Fullscreen', 'f')
 expect('Video quality', 'F')
@@ -87,4 +101,49 @@ for _, property in ipairs({false, {}}) do
     handlers.close.callback()
     assert(not visible and not handlers.close)
 end
+local function settle_stats()
+    local target = assert(stats_request)
+    stats_request = nil
+    if target == 'stats/display-page-4-toggle' then
+        assert(not visible, 'full viewer opened over the Cheatsheet')
+        stats_visible = not stats_visible
+    elseif target == 'stats/display-stats-toggle' then
+        assert(stats_visible, 'tried to dismiss a closed full viewer')
+        stats_visible = false
+    else
+        error('unexpected stats binding ' .. target)
+    end
+    local callback = assert(timer)
+    timer = nil
+    callback()
+end
+
+local full = assert(handlers.full, 'expected a shared handler for the full viewer')
+toggle.callback()
+full.callback()
+assert(not visible and not handlers.close)
+settle_stats()
+assert(stats_visible)
+toggle.callback()
+assert(not visible, 'Cheatsheet must wait for the viewer to close')
+settle_stats()
+assert(visible and not stats_visible)
+full.callback()
+toggle.callback() -- Switch back before mpv has finished opening the full viewer.
+assert(not visible)
+settle_stats()
+settle_stats()
+assert(visible and not stats_visible)
+handlers.close.callback()
+full.callback()
+settle_stats()
+full.callback()
+settle_stats()
+assert(not visible and not stats_visible, 'full shortcut should still toggle off')
+full.callback()
+settle_stats()
+stats_visible = false -- mpv's own Esc binding closes the viewer.
+toggle.callback()
+assert(visible and not stats_request, 'Esc must not leave stale full viewer state')
+handlers.close.callback()
 print('shortcut-help tests passed')
