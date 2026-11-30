@@ -8,7 +8,9 @@ Complete list of **effective keybinds** configured in **mympv**. All shortcuts r
 
 Press `?` for a quick reference to common playback and mympv shortcuts. Press it again or press `Esc` to close. Help reads the keys from the running player each time it opens; it doesn't reload configuration files.
 
-To move help to another key, add these lines to [`input.conf`](../input.conf):
+Press `Ctrl+/` to toggle mpv’s full viewer of currently active bindings, including default and custom shortcuts. Use `Up` and `Down` to scroll.
+
+To move the quick cheat sheet to another key, add these lines to [`input.conf`](../input.conf):
 
 ```conf
 g script-binding shortcut_help/toggle

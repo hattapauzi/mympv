@@ -53,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 > [!TIP]
 > Pass `--symlink` (Linux) or `-Symlink` (Windows, requires Developer Mode or Administrator) so `git pull` updates your active mpv configuration automatically.
 
-Press `?` in mpv for a quick reference to your current shortcuts.
+Press `?` in mpv for a quick shortcut cheat sheet, or `Ctrl+/` for mpv’s full binding viewer.
 
 For manual installation, rollback instructions, and troubleshooting, see the **[Installation & Maintenance Guide](docs/installation.md)**.
 
